@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local data / databases
+data/*.db
+
+# Environment variables / secrets
+.env
+key
+
+# OS junk
+.DS_Store
