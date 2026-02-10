@@ -36,7 +36,7 @@ At a high level, the assistant:
 1. Loads daily business data (traffic, orders, revenue)
 2. Computes KPIs for two comparable time periods
 3. Evaluates data quality and reliability
-4. Assigns one of three outcomes:
+4. Assigns one of three confidence states:
    - **OK** – conclusion is reasonably reliable
    - **WARN** – conclusion exists, but evidence is weak
    - **REFUSE** – insufficient data to draw a conclusion
@@ -129,7 +129,7 @@ The system evaluates each comparison using deterministic rules, including:
 - **Missing data coverage**
   - <80% days present → WARN
   - <60% days present → REFUSE
-- **Volatility / noise**
+- **Volatility/noise**
   - High day-to-day variability triggers WARN
 - **Outlier dominance**
   - If one day contributes >40% of total → WARN
@@ -167,24 +167,24 @@ The project remains complete and usable **without any paid API**.
 
 ## Running the Project
 
-### 1. Set up environment
+### 1. Set up the environment
 ```bash
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-2. Generate data
+```
+### 2. Generate data
+```bash
 python generate_data.py
+```
 
-3. Run the Streamlit app
+### 3. Run the Streamlit app
+```bash
 streamlit run app.py
+```
 
-Tech Stack
-
-Python: pandas, numpy
-
-SQL: SQLite via SQLAlchemy
-
-App: Streamlit
-
-AI (optional): OpenAI API (explanation only)
+### Tech Stack
+- Python: pandas, numpy
+- SQL: SQLite via SQLAlchemy
+- App: Streamlit
+- AI (optional): OpenAI API (explanation only)
